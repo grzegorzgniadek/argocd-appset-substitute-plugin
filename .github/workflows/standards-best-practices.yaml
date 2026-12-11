@@ -78,9 +78,12 @@ jobs:
               if (score < 7.0) continue; // Filter out low severity vulnerabilities
               const desc = rule.shortDescription?.text || result.ruleId;
               const fix = rule.help?.text || 'N/A';
-              const fixVersion = fix.match(/fixed in (.+?)[\s.]*$/i)?.[1] || fix.substring(0,80);
+              const packageName        = fix.match(/Package:\s*([^\s\\]+)/)?.[1]      || 'N/A';
+              const version    = fix.match(/Version:\s*([^\s\\]+)/)?.[1]      || 'N/A'; // v0.57.0
+              const fixVersion = fix.match(/Fix Version:\s*([^\s\\]+)/)?.[1]  || 'N/A'; // 0.60.0
+              const link = fix.match(/Link:\s*(\[[^\]]*\]\([^)]*\))/)?.[1] || 'N/A';
               const label = score >= 9.0 ? 'Critical' : 'High';
-              vulns.push({score, label, desc, id: result.ruleId, fixVersion});
+              vulns.push({score, label, desc, packageName, version, fixVersion, link});
             }
             vulns.sort((a, b) => b.score - a.score);
 
@@ -88,10 +91,10 @@ jobs:
             const high = vulns.filter(v => v.label === 'High');
 
             function buildTable(items) {
-              let t = '| Score | Package | Vulnerability | Fixed in |\n'
-              t += '|:-----:|---------|---------------|----------|\n';
+              let t = '| Score | Vulnerability | Package | Version | Fix Version | Link |\n'
+                t += '|:-----:|---------|---------------|----------|----------|------|\n';
               for (const v of items) {
-                t += `| ${v.score} | ${v.id} | ${v.desc} | ${v.fixVersion} |\n`;
+                t += `| ${v.score} | ${v.desc} | ${v.packageName} | ${v.version} | ${v.fixVersion} | ${v.link} |\n`;
               }
               return t;
             }
