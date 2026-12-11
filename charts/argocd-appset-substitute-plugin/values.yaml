@@ -21,7 +21,7 @@ controller:
     repository: ghcr.io/grzegorzgniadek/argocd-appset-substitute-plugin
     digest: ""
     pullPolicy: IfNotPresent
-    tag: "v1.9.2"
+    tag: "v1.9.3"
   command:
     - /plugin
   env: []
