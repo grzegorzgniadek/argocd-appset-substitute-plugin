@@ -2,6 +2,16 @@ apiVersion: v1
 entries:
   argocd-substitute-plugin:
   - apiVersion: v2
+    appVersion: v1.9.2
+    created: "2026-12-11T19:34:39.146134492Z"
+    description: ArgoCD Substitute Plugin Helm Chart
+    digest: a35e193998efc78430f73111957f9a025428c929f172c32239fe425a0a40c165
+    name: argocd-substitute-plugin
+    type: application
+    urls:
+    - https://github.com/grzegorzgniadek/argocd-appset-substitute-plugin/releases/download/argocd-appset-substitute-plugin-1.9.2/argocd-substitute-plugin-1.9.2.tgz
+    version: 1.9.2
+  - apiVersion: v2
     appVersion: v1.9.1
     created: "2026-11-03T21:53:45.395505239Z"
     description: ArgoCD Substitute Plugin Helm Chart
@@ -171,4 +181,4 @@ entries:
     urls:
     - https://github.com/grzegorzgniadek/argocd-appset-substitute-plugin/releases/download/argocd-substitute-plugin-0.1.4-rc/argocd-substitute-plugin-0.1.4-rc.tgz
     version: 0.1.4-rc
-generated: "2026-11-03T21:53:45.395663816Z"
+generated: "2026-12-11T19:34:39.146277967Z"
