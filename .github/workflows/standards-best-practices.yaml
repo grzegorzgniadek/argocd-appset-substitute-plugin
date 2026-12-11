@@ -5,7 +5,7 @@ on:
     branches:
       - master
   pull_request:
-  
+
 jobs:
   vulnerability-scan:
     name: Vulnerability Scan
@@ -18,7 +18,7 @@ jobs:
       issues: write
     steps:
       - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Run Anchore vulnerability scan
         uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
@@ -36,10 +36,10 @@ jobs:
         if: always()
         with:
           sarif_file: ${{ steps.anchore-scan.outputs.sarif }}
-      
+
       - name: Post vulnerability scan results to PR
         if: always() && github.event_name == 'pull_request'
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 #v9.0.0
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const fs = require('fs');
@@ -105,7 +105,7 @@ jobs:
             const marker = '<!-- anchore-scan-results -->';
             const summary = [
               critical.length > 0 ? `🔴 ${critical.length} critical` : null,
-              high.length > 0 ? `🟠 ${high.length} high` : null  
+              high.length > 0 ? `🟠 ${high.length} high` : null
             ].filter(Boolean).join(' . ');
 
             const body = `${marker}\n### Vulnerability Scan Results\n\n` +
@@ -143,9 +143,3 @@ jobs:
         run: |
           echo "Vulnerabilities found. Failing the job."
           exit 1
-
-
-
-
-
-
