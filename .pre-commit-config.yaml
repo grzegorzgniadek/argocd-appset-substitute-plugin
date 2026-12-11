@@ -3,6 +3,32 @@ repos:
     rev: 6eaad039603a4de39fddd1cf5f727391efe9974e # v8.16.1
     hooks:
       - id: gitleaks
+  - repo: local
+    hooks:
+      - id: gomod
+        name: Run Go module tidy check
+        entry: go mod tidy
+        language: golang
+        files: ^go\.mod$
+        types: [file]
+        alias: gomod
+      - id: gofmt
+        name: Run Go fmt check
+        entry: go fmt ./...
+        language: golang
+        files: ^.*\.go$
+        types: [file]
+        alias: gofmt
+      - id: golangci-lint
+        name: Run golangci-lint
+        entry: golangci-lint run
+        language: golang
+        additional_dependencies:
+          - github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
+        types: [go]
+        pass_filenames: false
+        require_serial: true
+        alias: golangci-lint
   - repo: https://github.com/gruntwork-io/pre-commit
     rev: 40f924cd642f5dc98d12bd97b07f3752223553da # v0.1.30
     hooks:
@@ -27,12 +53,5 @@ repos:
       - id: trailing-whitespace
       - id: end-of-file-fixer
       - id: check-yaml
-  - repo: local
-    hooks:
-      - id: gomod
-        name: Run Go module tidy check
-        entry: gomod tidy
-        language: system
-        files: ^go\.mod$
-        types: [file]
-        alias: gomod
+      - id: check-json
+      - id: double-quote-string-fixer
