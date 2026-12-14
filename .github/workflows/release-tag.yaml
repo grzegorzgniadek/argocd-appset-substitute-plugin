@@ -10,7 +10,7 @@ on:
 permissions:
   contents: write
   packages: write
-   
+
 jobs:
   get-version:
     name: Get version from VERSION file
@@ -19,7 +19,7 @@ jobs:
       VERSION: ${{ steps.read_version.outputs.VERSION }}
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Read VERSION file
         id: read_version
@@ -34,7 +34,7 @@ jobs:
       - get-version
     steps:
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
@@ -42,7 +42,7 @@ jobs:
         run: |
           git config user.email "ci@github.com"
           git config user.name "Tag-Releaser"
-          
+
       - name: Tag repository
         run: |
           git tag -a ${{ needs.get-version.outputs.VERSION }} -m "Automated build tag"

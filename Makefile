@@ -273,6 +273,7 @@ release:   ## Release a new version of the controller.
 	TAG=v$(TAG) yq -i '.appVersion = strenv(TAG)' charts/argocd-appset-substitute-plugin/Chart.yaml
 	TAG=$(TAG) yq -i '.version = strenv(TAG)' charts/argocd-appset-substitute-plugin/Chart.yaml
 	TAG=v$(TAG) yq -i '.controller.image.tag = strenv(TAG)' charts/argocd-appset-substitute-plugin/values.yaml
+	TAG=$(TAG) yq -i '.spec.sources[].targetRevision = strenv(TAG)' examples/install/argocd-appplication.yaml
 	$(MAKE) helm-docs-generate
 
 # go-install-tool will 'go install' any package with custom target and name of binary, if it doesn't exist
