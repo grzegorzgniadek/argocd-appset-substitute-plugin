@@ -1,6 +1,6 @@
 module github.com/grzegorzgniadek/argocd-appset-substitute-plugin
 
-go 1.26.10
+go 1.27.5
 
 require (
 	k8s.io/apimachinery v0.37.4
